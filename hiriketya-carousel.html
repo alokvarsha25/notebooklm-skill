@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A day in Hiriketya</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    padding: 20px;
+  }
+
+  .carousel-wrapper {
+    position: relative;
+    width: 405px;
+    user-select: none;
+  }
+
+  /* Instagram aspect ratio: 1080×1350 = 4:5, so at 405px wide → 506px tall */
+  .slide {
+    display: none;
+    width: 405px;
+    height: 506px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+  }
+
+  .slide.active { display: flex; }
+
+  /* ── Background layers ── */
+  .slide-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .slide-overlay {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* ── Content layer ── */
+  .slide-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 36px 32px;
+  }
+
+  /* ── Slide counter ── */
+  .slide-counter {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: auto;
+  }
+
+  /* ── Typography ── */
+  .eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    opacity: 0.8;
+  }
+
+  .headline {
+    font-family: 'Playfair Display', serif;
+    line-height: 1.15;
+  }
+
+  .body-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.7;
+    margin-top: 14px;
+  }
+
+  .footnote {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    margin-top: 10px;
+    opacity: 0.65;
+  }
+
+  /* ── SLIDE 1 — Title ── */
+  #s1 {
+    background: #0d1117;
+  }
+  #s1 .slide-bg {
+    background-image: url('photos/slide1.jpg');
+    /* fallback gradient */
+    background-color: #1c2b1e;
+  }
+  #s1 .slide-overlay {
+    background: linear-gradient(160deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.55) 100%);
+  }
+  #s1 .slide-content {
+    justify-content: flex-end;
+    padding-bottom: 44px;
+  }
+  #s1 .eyebrow { color: #e8c97a; }
+  #s1 .headline {
+    font-size: 52px;
+    font-style: italic;
+    font-weight: 400;
+    color: #fff;
+  }
+  #s1 .headline span {
+    display: block;
+    font-size: 28px;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #e8c97a;
+    margin-bottom: 4px;
+  }
+  #s1 .footnote { color: rgba(255,255,255,0.5); }
+
+  /* ── SLIDE 2 — The Drive ── */
+  #s2 .slide-bg {
+    background-color: #2a3d2e;
+    background-image: url('photos/slide2.jpg');
+  }
+  #s2 .slide-overlay {
+    background: linear-gradient(180deg, rgba(0,0,0,0.0) 40%, rgba(0,0,0,0.65) 100%);
+  }
+  #s2 .slide-content { justify-content: flex-end; padding-bottom: 40px; }
+  #s2 .eyebrow { color: #e8c97a; }
+  #s2 .headline { font-size: 34px; font-style: italic; color: #fff; }
+  #s2 .body-text { color: rgba(255,255,255,0.85); font-size: 12px; }
+
+  /* ── SLIDE 3 — First Impressions ── */
+  #s3 .slide-bg {
+    background-color: #3d4a2e;
+    background-image: url('photos/slide3.jpg');
+  }
+  #s3 .slide-overlay {
+    background: linear-gradient(180deg, rgba(0,0,0,0.0) 30%, rgba(0,0,0,0.72) 100%);
+  }
+  #s3 .slide-content { justify-content: flex-end; padding-bottom: 40px; }
+  #s3 .eyebrow { color: #a8d5b0; }
+  #s3 .headline { font-size: 30px; font-style: italic; color: #fff; }
+  #s3 .body-text { color: rgba(255,255,255,0.82); font-size: 12px; }
+
+  /* ── SLIDE 4 — Breakfast ── */
+  #s4 .slide-bg {
+    background-color: #4a3520;
+    background-image: url('photos/slide4.jpg');
+  }
+  #s4 .slide-overlay {
+    background: linear-gradient(180deg, rgba(0,0,0,0.0) 35%, rgba(0,0,0,0.7) 100%);
+  }
+  #s4 .slide-content { justify-content: flex-end; padding-bottom: 40px; }
+  #s4 .eyebrow { color: #e8c97a; }
+  #s4 .headline { font-size: 34px; font-style: italic; color: #fff; }
+  #s4 .body-text { color: rgba(255,255,255,0.82); font-size: 12px; }
+
+  /* ── SLIDE 5 — Shopping ── */
+  #s5 .slide-bg {
+    background-color: #2e3a4a;
+    background-image: url('photos/slide5.jpg');
+  }
+  #s5 .slide-overlay {
+    background: linear-gradient(160deg, rgba(0,0,0,0.0) 30%, rgba(0,0,0,0.68) 100%);
+  }
+  #s5 .slide-content { justify-content: flex-end; padding-bottom: 40px; }
+  #s5 .eyebrow { color: #b8d4e8; }
+  #s5 .headline { font-size: 30px; font-style: italic; color: #fff; }
+  #s5 .body-text { color: rgba(255,255,255,0.82); font-size: 12px; }
+
+  /* ── SLIDE 6 — Lunch ── */
+  #s6 .slide-bg {
+    background-color: #3d2a1a;
+    background-image: url('photos/slide6.jpg');
+  }
+  #s6 .slide-overlay {
+    background: linear-gradient(180deg, rgba(0,0,0,0.0) 35%, rgba(0,0,0,0.72) 100%);
+  }
+  #s6 .slide-content { justify-content: flex-end; padding-bottom: 40px; }
+  #s6 .eyebrow { color: #e8c97a; }
+  #s6 .headline { font-size: 34px; font-style: italic; color: #fff; }
+  #s6 .body-text { color: rgba(255,255,255,0.82); font-size: 12px; }
+
+  /* ── SLIDE 7 — Beach 1 ── */
+  #s7 .slide-bg {
+    background-color: #1a3a4a;
+    background-image: url('photos/slide7.jpg');
+  }
+  #s7 .slide-overlay {
+    background: linear-gradient(180deg, rgba(0,0,0,0.0) 40%, rgba(0,0,0,0.65) 100%);
+  }
+  #s7 .slide-content { justify-content: flex-end; padding-bottom: 40px; }
+  #s7 .eyebrow { color: #7ec8d8; }
+  #s7 .headline { font-size: 34px; font-style: italic; color: #fff; }
+  #s7 .body-text { color: rgba(255,255,255,0.82); font-size: 12px; }
+
+  /* ── SLIDE 8 — Beach 2 / Surf ── */
+  #s8 .slide-bg {
+    background-color: #1a2e4a;
+    background-image: url('photos/slide8.jpg');
+  }
+  #s8 .slide-overlay {
+    background: linear-gradient(180deg, rgba(0,0,0,0.0) 40%, rgba(0,0,0,0.65) 100%);
+  }
+  #s8 .slide-content { justify-content: flex-end; padding-bottom: 40px; }
+  #s8 .eyebrow { color: #7ec8d8; }
+  #s8 .headline { font-size: 30px; font-style: italic; color: #fff; }
+  #s8 .body-text { color: rgba(255,255,255,0.82); font-size: 12px; }
+
+  /* ── SLIDE 9 — Beach 3 / Tired ── */
+  #s9 .slide-bg {
+    background-color: #1a3a30;
+    background-image: url('photos/slide9.jpg');
+  }
+  #s9 .slide-overlay {
+    background: linear-gradient(180deg, rgba(0,0,0,0.0) 40%, rgba(0,0,0,0.68) 100%);
+  }
+  #s9 .slide-content { justify-content: flex-end; padding-bottom: 40px; }
+  #s9 .eyebrow { color: #a8d5c8; }
+  #s9 .headline { font-size: 34px; font-style: italic; color: #fff; }
+  #s9 .body-text { color: rgba(255,255,255,0.82); font-size: 12px; }
+
+  /* ── SLIDE 10 — Live Music ── */
+  #s10 .slide-bg {
+    background-color: #2a1a3a;
+    background-image: url('photos/slide10.jpg');
+  }
+  #s10 .slide-overlay {
+    background: linear-gradient(180deg, rgba(0,0,0,0.0) 35%, rgba(0,0,0,0.72) 100%);
+  }
+  #s10 .slide-content { justify-content: flex-end; padding-bottom: 40px; }
+  #s10 .eyebrow { color: #c8a8e8; }
+  #s10 .headline { font-size: 34px; font-style: italic; color: #fff; }
+  #s10 .body-text { color: rgba(255,255,255,0.82); font-size: 12px; }
+  #s10 .rec-list {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.5px;
+    margin-top: 8px;
+  }
+
+  /* ── SLIDE 11 — Dinner ── */
+  #s11 .slide-bg {
+    background-color: #1a1a2a;
+    background-image: url('photos/slide11.jpg');
+  }
+  #s11 .slide-overlay {
+    background: linear-gradient(180deg, rgba(0,0,0,0.0) 35%, rgba(0,0,0,0.72) 100%);
+  }
+  #s11 .slide-content { justify-content: flex-end; padding-bottom: 40px; }
+  #s11 .eyebrow { color: #e8c97a; }
+  #s11 .headline { font-size: 34px; font-style: italic; color: #fff; }
+  #s11 .body-text { color: rgba(255,255,255,0.82); font-size: 12px; }
+
+  /* ── SLIDE 12 — End Card ── */
+  #s12 {
+    background: #0d1117;
+  }
+  #s12 .slide-bg {
+    background-image: url('photos/slide12.jpg');
+    background-color: #0d1a12;
+  }
+  #s12 .slide-overlay {
+    background: linear-gradient(160deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.75) 100%);
+  }
+  #s12 .slide-content {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  #s12 .headline {
+    font-size: 44px;
+    font-style: italic;
+    color: #fff;
+    line-height: 1.2;
+  }
+  #s12 .tagline {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: #e8c97a;
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+  #s12 .location-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 20px;
+    text-transform: uppercase;
+  }
+  #s12 .divider {
+    width: 40px;
+    height: 1px;
+    background: rgba(232,201,122,0.5);
+    margin: 16px auto;
+  }
+
+  /* ── Navigation ── */
+  .nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    z-index: 10;
+    backdrop-filter: blur(4px);
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.3); }
+  .nav-btn.prev { left: -46px; }
+  .nav-btn.next { right: -46px; }
+
+  /* ── Dots ── */
+  .dots {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin-top: 16px;
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255,255,255,0.25);
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .dot.active {
+    background: #e8c97a;
+    width: 18px;
+  }
+
+  /* ── Slide number label ── */
+  .slide-label {
+    position: absolute;
+    bottom: 12px;
+    right: 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    z-index: 3;
+    letter-spacing: 1px;
+  }
+
+  /* ── Info panel ── */
+  .info {
+    margin-top: 20px;
+    color: rgba(255,255,255,0.35);
+    font-size: 11px;
+    text-align: center;
+    line-height: 1.6;
+    max-width: 405px;
+  }
+  .info strong { color: rgba(255,255,255,0.6); }
+
+  /* ── Photo placeholder hint ── */
+  .photo-hint {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .photo-hint-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.15);
+    text-align: center;
+    line-height: 1.8;
+  }
+</style>
+</head>
+<body>
+
+<div class="carousel-wrapper">
+
+  <!-- SLIDE 1 — Title -->
+  <div class="slide active" id="s1">
+    <div class="slide-bg"></div>
+    <div class="photo-hint"><div class="photo-hint-text">Add your<br>hero photo</div></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <p class="eyebrow">A day in</p>
+      <h1 class="headline"><span>Hiriketya</span>Sri Lanka 🇱🇰</h1>
+      <p class="footnote">Dikwella · South Coast · December 2025</p>
+    </div>
+    <span class="slide-label">01 / 12</span>
+  </div>
+
+  <!-- SLIDE 2 — The Drive -->
+  <div class="slide" id="s2">
+    <div class="slide-bg"></div>
+    <div class="photo-hint"><div class="photo-hint-text">Coastal road /<br>car photo</div></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <p class="eyebrow">The drive</p>
+      <h2 class="headline">Matara →<br>Hiriketya</h2>
+      <p class="body-text">We packed the car and headed south from Matara. One hour of winding coastal roads — and suddenly, the village appeared.</p>
+    </div>
+    <span class="slide-label">02 / 12</span>
+  </div>
+
+  <!-- SLIDE 3 — First Impressions -->
+  <div class="slide" id="s3">
+    <div class="slide-bg"></div>
+    <div class="photo-hint"><div class="photo-hint-text">Street / village<br>photo</div></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <p class="eyebrow">First impressions</p>
+      <h2 class="headline">We just<br>roamed.</h2>
+      <p class="body-text">No plan. No rush. Just a sleepy little surf village waking up — coconut trees, painted walls, the smell of salt everywhere.</p>
+    </div>
+    <span class="slide-label">03 / 12</span>
+  </div>
+
+  <!-- SLIDE 4 — Breakfast -->
+  <div class="slide" id="s4">
+    <div class="slide-bg"></div>
+    <div class="photo-hint"><div class="photo-hint-text">Café / food<br>photo</div></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <p class="eyebrow">Breakfast</p>
+      <h2 class="headline">Hoppers,<br>coffee & more. ☕</h2>
+      <p class="body-text">Duni's Hoppers for crispy hoppers & smoothie bowls. Locos Café for the espresso fix. Bunch if you want a backyard brunch moment. We tried them all.</p>
+    </div>
+    <span class="slide-label">04 / 12</span>
+  </div>
+
+  <!-- SLIDE 5 — Shopping -->
+  <div class="slide" id="s5">
+    <div class="slide-bg"></div>
+    <div class="photo-hint"><div class="photo-hint-text">Shops / market<br>photo</div></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <p class="eyebrow">Souvenir & thrift</p>
+      <h2 class="headline">Little boutiques.<br>Vintage finds. 🛍️</h2>
+      <p class="body-text">Tiny boutiques, vintage rails, hand-painted ceramics. We bought things we didn't need and loved every second of it.</p>
+    </div>
+    <span class="slide-label">05 / 12</span>
+  </div>
+
+  <!-- SLIDE 6 — Lunch -->
+  <div class="slide" id="s6">
+    <div class="slide-bg"></div>
+    <div class="photo-hint"><div class="photo-hint-text">Food / Dots Bay<br>photo</div></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <p class="eyebrow">Lunch</p>
+      <h2 class="headline">Dots Bay &<br>egg kottu. 🥚</h2>
+      <p class="body-text">Dots Bay House for the ocean view. Then egg kottu from a street stall because obviously — egg kottu all the way.</p>
+    </div>
+    <span class="slide-label">06 / 12</span>
+  </div>
+
+  <!-- SLIDE 7 — Beach 1 -->
+  <div class="slide" id="s7">
+    <div class="slide-bg"></div>
+    <div class="photo-hint"><div class="photo-hint-text">Beach panorama<br>photo</div></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <p class="eyebrow">Into the water</p>
+      <h2 class="headline">The bay is<br>ridiculous. 🌊</h2>
+      <p class="body-text">Teal, warm, full of surfers who actually know what they're doing. We jumped in anyway.</p>
+    </div>
+    <span class="slide-label">07 / 12</span>
+  </div>
+
+  <!-- SLIDE 8 — Beach 2 -->
+  <div class="slide" id="s8">
+    <div class="slide-bg"></div>
+    <div class="photo-hint"><div class="photo-hint-text">Surfer / waves<br>photo</div></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <p class="eyebrow">Next time</p>
+      <h2 class="headline">We're coming<br>back to surf. 🏄</h2>
+      <p class="body-text">This is a proper surf town. Next trip — boards, lessons, all day in the water. We've decided.</p>
+    </div>
+    <span class="slide-label">08 / 12</span>
+  </div>
+
+  <!-- SLIDE 9 — Beach 3 / Tired -->
+  <div class="slide" id="s9">
+    <div class="slide-bg"></div>
+    <div class="photo-hint"><div class="photo-hint-text">Beach / relaxing<br>photo</div></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <p class="eyebrow">Completely done</p>
+      <h2 class="headline">Arms officially<br>gone. 🌊</h2>
+      <p class="body-text">We swam until we couldn't lift our arms. Lay on the sand, stared at the sky. Absolute bliss.</p>
+    </div>
+    <span class="slide-label">09 / 12</span>
+  </div>
+
+  <!-- SLIDE 10 — Live Music -->
+  <div class="slide" id="s10">
+    <div class="slide-bg"></div>
+    <div class="photo-hint"><div class="photo-hint-text">Music venue /<br>sunset photo</div></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <p class="eyebrow">Live music</p>
+      <h2 class="headline">Hunters as<br>the sun dropped. 🎶</h2>
+      <p class="body-text">Cold drink, good music, the golden hour. This is what the end of a good day feels like.</p>
+      <p class="rec-list">Also worth it → Dots Bay House open mic · La Luna · Clear Point</p>
+    </div>
+    <span class="slide-label">10 / 12</span>
+  </div>
+
+  <!-- SLIDE 11 — Dinner -->
+  <div class="slide" id="s11">
+    <div class="slide-bg"></div>
+    <div class="photo-hint"><div class="photo-hint-text">The Hangout /<br>dinner photo</div></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <p class="eyebrow">Dinner</p>
+      <h2 class="headline">The Hangout.<br>Beachfront. 🌙</h2>
+      <p class="body-text">Swing beds, good food, music playing, the sea right there. The kind of place you don't want to leave.</p>
+    </div>
+    <span class="slide-label">11 / 12</span>
+  </div>
+
+  <!-- SLIDE 12 — End Card -->
+  <div class="slide" id="s12">
+    <div class="slide-bg"></div>
+    <div class="photo-hint"><div class="photo-hint-text">Night / moon<br>beach photo</div></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <h2 class="headline">What a day.</h2>
+      <div class="divider"></div>
+      <p class="tagline">Hiriketya —<br>we're coming back.</p>
+      <p class="location-tag">📍 Hiriketya, Sri Lanka</p>
+    </div>
+    <span class="slide-label">12 / 12</span>
+  </div>
+
+  <!-- Nav buttons -->
+  <button class="nav-btn prev" onclick="changeSlide(-1)">&#8592;</button>
+  <button class="nav-btn next" onclick="changeSlide(1)">&#8594;</button>
+
+</div>
+
+<!-- Dot indicators -->
+<div class="dots" id="dots"></div>
+
+<div class="info">
+  <strong>How to add your photos:</strong><br>
+  Place your images in a <code>photos/</code> folder next to this file,<br>
+  named <code>slide1.jpg</code> through <code>slide12.jpg</code>.<br>
+  Screenshot each slide at 1080×1350px for Instagram. ✓
+</div>
+
+<script>
+  let current = 0;
+  const slides = document.querySelectorAll('.slide');
+  const dotsEl = document.getElementById('dots');
+
+  // Build dots
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goTo(i);
+    dotsEl.appendChild(d);
+  });
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    dotsEl.children[current].classList.remove('active');
+    current = (n + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    dotsEl.children[current].classList.add('active');
+  }
+
+  function changeSlide(dir) { goTo(current + dir); }
+
+  // Keyboard navigation
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') changeSlide(1);
+    if (e.key === 'ArrowLeft') changeSlide(-1);
+  });
+</script>
+
+</body>
+</html>
